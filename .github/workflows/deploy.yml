@@ -26,7 +26,7 @@ jobs:
       - name: Dézipper le site
         run: |
           rm -rf _site && mkdir _site
-          ZIP=$(ls *.zip 2>/dev/null | sort | tail -n 1)
+          ZIP=$(ls *.zip 2>/dev/null | sort -V | tail -n 1)
           if [ -n "$ZIP" ]; then
             echo "Zip trouvé : $ZIP"
             unzip -q "$ZIP" -d _site -x '__MACOSX/*'
